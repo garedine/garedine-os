@@ -1,0 +1,1068 @@
+<title>Garedine OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAFB;
+    --panel:#FFFFFF;
+    --panel-2:#F5F6F8;
+    --border:#EAEBEF;
+    --border-soft:#F1F2F5;
+    --text-0:#1A1C22;
+    --text-1:#494D57;
+    --text-2:#82868F;
+    --text-3:#AEB1B9;
+    --ok:#2E9B5D; --ok-soft:#E4F5EA;
+    --warn:#C1861B; --warn-soft:#FCEFD9;
+    --danger:#D14A45; --danger-soft:#FBE7E5;
+    --info:#3D7FCB; --info-soft:#E8F0FB;
+    --shadow-sm: 0 1px 2px rgba(20,20,30,0.05);
+    --shadow-md: 0 10px 24px -10px rgba(20,20,30,0.14), 0 2px 8px -4px rgba(20,20,30,0.06);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --head: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+    --sans: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* ---- a real type scale: 7 sizes, reused everywhere instead of one-off values ---- */
+    --fs-1:12px; --fs-2:13px; --fs-3:14.5px; --fs-4:17px; --fs-5:20px; --fs-6:27px; --fs-7:32px;
+  }
+  /* ---- palettes: each one a distinct mood, not just a hue-shift ---- */
+  /* Meadow — fresh, balanced, natural */
+  :root, :root[data-palette="meadow"]{
+    --mint:#2FA968; --sky:#3B82C4; --coral:#E15B4F; --amber:#D9A62A; --violet:#7C6FD1; --teal:#2E9C93;
+    --accent:#1E8F5C; --accent-soft:#E3F5EB;
+  }
+  /* Rosé — warm & dusty, no orange: rose/gold/plum/terracotta */
+  :root[data-palette="rose"]{
+    --mint:#6E9C7C; --sky:#6E85B8; --coral:#C9647D; --amber:#C79A4B; --violet:#8C6E9C; --teal:#B97355;
+    --accent:#B8496A; --accent-soft:#F7E8EC;
+  }
+  /* Pastel — soft, airy, low-saturation */
+  :root[data-palette="pastel"]{
+    --mint:#6FBE9F; --sky:#6FA0D8; --coral:#E08CA0; --amber:#D9B15C; --violet:#9C8FD1; --teal:#5FADAE;
+    --accent:#7C8FD9; --accent-soft:#ECEFFA;
+  }
+  /* Jewel — bold, saturated, dramatic (gemstone family: emerald/sapphire/ruby/topaz/amethyst/tourmaline + garnet accent) */
+  :root[data-palette="jewel"]{
+    --mint:#1E8A63; --sky:#2A5DAA; --coral:#B8324A; --amber:#C99A2E; --violet:#7A4FA8; --teal:#1E7A82;
+    --accent:#7A2E42; --accent-soft:#F3E7EA;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#15171C; --panel:#1D2027; --panel-2:#242832;
+      --border:rgba(255,255,255,0.08); --border-soft:rgba(255,255,255,0.05);
+      --text-0:#F1F2F4; --text-1:#C7CAD1; --text-2:#8B8F98; --text-3:#5D616B;
+      --ok:#4FCB84; --ok-soft:rgba(79,203,132,0.14);
+      --warn:#F0B24F; --warn-soft:rgba(240,178,79,0.14);
+      --danger:#F0847C; --danger-soft:rgba(240,132,124,0.14);
+      --info:#7FA9E0; --info-soft:rgba(127,169,224,0.14);
+      --shadow-sm:none; --shadow-md: 0 14px 32px -12px rgba(0,0,0,0.55);
+    }
+    :root:not([data-theme="light"])[data-palette="meadow"]{ --accent:#4ADE80; --accent-soft:rgba(74,222,128,0.14); }
+    :root:not([data-theme="light"])[data-palette="rose"]{ --accent:#F0A8BE; --accent-soft:rgba(240,168,190,0.14); }
+    :root:not([data-theme="light"])[data-palette="pastel"]{ --accent:#B7C2F0; --accent-soft:rgba(183,194,240,0.14); }
+    :root:not([data-theme="light"])[data-palette="jewel"]{ --accent:#E8A0B4; --accent-soft:rgba(232,160,180,0.14); }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15171C; --panel:#1D2027; --panel-2:#242832;
+    --border:rgba(255,255,255,0.08); --border-soft:rgba(255,255,255,0.05);
+    --text-0:#F1F2F4; --text-1:#C7CAD1; --text-2:#8B8F98; --text-3:#5D616B;
+    --ok:#4FCB84; --ok-soft:rgba(79,203,132,0.14);
+    --warn:#F0B24F; --warn-soft:rgba(240,178,79,0.14);
+    --danger:#F0847C; --danger-soft:rgba(240,132,124,0.14);
+    --info:#7FA9E0; --info-soft:rgba(127,169,224,0.14);
+    --shadow-sm:none; --shadow-md: 0 14px 32px -12px rgba(0,0,0,0.55);
+  }
+  :root[data-theme="dark"][data-palette="meadow"]{ --accent:#4ADE80; --accent-soft:rgba(74,222,128,0.14); }
+  :root[data-theme="dark"][data-palette="rose"]{ --accent:#F0A8BE; --accent-soft:rgba(240,168,190,0.14); }
+  :root[data-theme="dark"][data-palette="pastel"]{ --accent:#B7C2F0; --accent-soft:rgba(183,194,240,0.14); }
+  :root[data-theme="dark"][data-palette="jewel"]{ --accent:#E8A0B4; --accent-soft:rgba(232,160,180,0.14); }
+
+  /* ---- base tones: true neutrals only, so they never compete with the accent palette above. ---- */
+  :root[data-base="white"]{
+    --bg:#FAFAFA; --panel:#FFFFFF; --panel-2:#F5F5F6; --border:#E9E9EB; --border-soft:#F0F0F2;
+    --text-0:#1B1B1E; --text-1:#4B4B50; --text-2:#84848A; --text-3:#B0B0B5;
+  }
+  /* Stone — a hair softer than pure white, still a neutral grey (no warm/cool cast) */
+  :root[data-base="stone"]{
+    --bg:#F3F3F1; --panel:#FBFBFA; --panel-2:#EAEAE7; --border:#DEDEDA; --border-soft:#E7E7E3;
+    --text-0:#201F1D; --text-1:#4F4E4A; --text-2:#87867F; --text-3:#B4B3AC;
+  }
+  :root[data-base="black"]{
+    --bg:#161617; --panel:#1F1F21; --panel-2:#28282A; --border:rgba(255,255,255,0.08); --border-soft:rgba(255,255,255,0.05);
+    --text-0:#F2F2F3; --text-1:#C9C9CB; --text-2:#8F8F92; --text-3:#5F5F62;
+  }
+  /* Plum — dark purple */
+  :root[data-base="plum"]{
+    --bg:#16121F; --panel:#201A2E; --panel-2:#2A2240; --border:rgba(200,170,230,0.14); --border-soft:rgba(200,170,230,0.08);
+    --text-0:#F3EFFA; --text-1:#CFC5DE; --text-2:#948AA8; --text-3:#5F5872;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--text-0);
+    font-family:var(--sans); font-weight:400; font-size:var(--fs-3); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-soft); }
+  /* every number on the page — timestamps, dollar amounts, stats, table cells — shares this one number face */
+  .num{ font-family:var(--head); font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; }
+  svg{ display:block; }
+
+  /* ---- app shell: a fixed, expandable sidebar (brand + nav + settings) + content ---- */
+  .sidebar{
+    position:fixed; left:0; top:0; bottom:0; width:64px; z-index:30;
+    background:var(--panel); border-right:1px solid var(--border-soft);
+    display:flex; flex-direction:column; align-items:center; padding:18px 10px 16px;
+    overflow:hidden; transition:width .18s ease, box-shadow .18s ease;
+  }
+  .sidebar.expanded{
+    width:212px; align-items:stretch; box-shadow:var(--shadow-md);
+  }
+  .logo{
+    width:34px; height:34px; border-radius:10px; background:var(--founder-accent, var(--accent)); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-weight:700; font-size:var(--fs-3);
+    flex:none; margin-bottom:20px;
+  }
+  .sidebar.expanded .logo{ margin-left:4px; }
+
+  .navlist{ display:flex; flex-direction:column; gap:4px; width:100%; }
+  .navitem{
+    display:flex; align-items:center; gap:12px; width:100%; height:40px; padding:0 11px;
+    border-radius:11px; border:none; background:transparent; color:var(--text-2); cursor:pointer;
+  }
+  .navitem svg{ width:19px; height:19px; flex:none; }
+  .navitem:hover{ background:var(--panel-2); color:var(--text-0); }
+  .navitem.active{ background:color-mix(in srgb, var(--founder-accent, var(--accent)) 16%, var(--panel)); color:var(--founder-accent, var(--accent)); }
+  .navlabel{
+    font-family:var(--sans); font-weight:600; font-size:var(--fs-2); white-space:nowrap;
+    opacity:0; width:0; overflow:hidden; transition:opacity .12s ease;
+  }
+  .sidebar.expanded .navlabel{ opacity:1; width:auto; }
+
+  .sidebar-spacer{ flex:1; }
+  .gearwrap{ position:relative; align-self:center; }
+  .sidebar.expanded .gearwrap{ align-self:flex-start; margin-left:1px; }
+
+  .expandbtn{
+    width:100%; height:32px; margin-top:10px; border-radius:9px; border:none; background:transparent;
+    color:var(--text-3); display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .expandbtn svg{ width:16px; height:16px; transition:transform .18s ease; }
+  .expandbtn:hover{ background:var(--panel-2); color:var(--text-1); }
+  .sidebar.expanded .expandbtn svg{ transform:rotate(180deg); }
+
+  .main{ margin:0 auto; padding:22px 40px 68px 96px; max-width:1504px; }
+  .topline{ margin-bottom:26px; }
+  .page-title{ font-family:var(--head); font-weight:700; font-size:var(--fs-6); text-transform:uppercase; letter-spacing:.07em; }
+  .page-sub{ color:var(--text-2); font-size:var(--fs-3); margin-top:6px; }
+  .page-sub b{ color:var(--text-1); font-weight:600; }
+  .page-sub .sep{ margin:0 8px; color:var(--text-3); }
+
+  .gearbtn{
+    width:38px; height:38px; border-radius:11px; border:1px solid var(--border);
+    background:var(--panel-2); color:var(--text-1); display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+  }
+  .gearbtn svg{ width:19px; height:19px; }
+  .gearbtn:hover, .gearbtn.open{ color:var(--accent); border-color:var(--accent); }
+
+  .appearance-panel{
+    position:absolute; left:56px; bottom:0; z-index:40; width:268px;
+    background:var(--panel); border:1px solid var(--border); border-radius:16px;
+    box-shadow:var(--shadow-md); padding:18px; display:none;
+  }
+  .appearance-panel.open{ display:block; }
+  .ap-label{ font-size:var(--fs-1); font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:10px; }
+  .ap-label:not(:first-child){ margin-top:16px; }
+  .ap-row{ display:flex; gap:10px; }
+  .basebtn{
+    flex:1; height:40px; border-radius:11px; cursor:pointer; border:2px solid var(--border);
+    position:relative; padding:0;
+  }
+  .basebtn.on{ border-color:var(--accent); }
+  .basebtn.on::after{
+    content:""; position:absolute; inset:0; margin:auto; width:7px; height:7px; border-radius:99px;
+    background:var(--accent); bottom:5px; top:auto; left:0; right:0;
+  }
+  .base-white{ background:#FFFFFF; border-color:#E9E9EB; }
+  .base-stone{ background:#F3F3F1; }
+  .base-black{ background:#161617; }
+  .base-plum{ background:#16121F; }
+  .accent-row{ display:flex; gap:10px; }
+  .swatch{ width:32px; height:32px; border-radius:999px; cursor:pointer; border:2px solid transparent; padding:0; flex:none; }
+  .swatch.on{ border-color:var(--text-0); box-shadow:0 0 0 2px var(--panel); }
+  .sw-meadow{ background:linear-gradient(135deg,#2FA968,#3B82C4); }
+  .sw-rose{ background:linear-gradient(135deg,#C9647D,#C79A4B); }
+  .sw-pastel{ background:linear-gradient(135deg,#6FBE9F,#9C8FD1); }
+  .sw-jewel{ background:linear-gradient(135deg,#2A5DAA,#7A2E42); }
+  .ap-names{ display:flex; gap:10px; margin-top:6px; }
+  .ap-names span{ flex:1; text-align:center; font-size:var(--fs-1); color:var(--text-3); font-weight:600; }
+
+  .card-toggle-list{ display:flex; flex-direction:column; gap:2px; }
+  .card-toggle{ display:flex; align-items:center; gap:9px; padding:6px 4px; border-radius:8px; cursor:pointer; }
+  .card-toggle:hover{ background:var(--panel-2); }
+  .card-toggle input{ accent-color:var(--accent); width:15px; height:15px; flex:none; }
+  .card-toggle span{ font-size:var(--fs-2); color:var(--text-1); font-weight:600; }
+
+  .hidebtn{
+    margin-left:auto; width:24px; height:24px; flex:none; border:none; background:transparent;
+    color:var(--text-3); display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:6px;
+  }
+  .hidebtn svg{ width:15px; height:15px; }
+  .hidebtn:hover{ background:var(--panel-2); color:var(--text-1); }
+
+  .founder-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .fdot{ width:22px; height:22px; border-radius:999px; cursor:pointer; border:2px solid transparent; padding:0; flex:none; }
+  .fdot.on{ border-color:var(--text-0); box-shadow:0 0 0 2px var(--panel); }
+  .fdot-default{ background:conic-gradient(from 180deg,#2FA968,#3B82C4,#E15B4F,#D9A62A,#7C6FD1,#2FA968); }
+
+
+  /* one consistent "section identity" mark reused on every tab, not just Home — same title size everywhere, no exceptions */
+  .section-head{ display:flex; align-items:center; gap:12px; margin-bottom:20px; }
+
+  .grid3{ display:grid; grid-template-columns: 300px 1fr 320px; gap:24px; align-items:start; }
+  .col{ display:flex; flex-direction:column; gap:22px; }
+  @media (max-width: 1080px){ .grid3{ grid-template-columns: 1fr; } }
+
+  /* one separation technique per surface: a hairline border, no resting shadow */
+  .panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px;
+  }
+  .panel-head{ display:flex; align-items:center; gap:12px; margin-bottom:16px; cursor:grab; }
+  .panel-head:active{ cursor:grabbing; }
+  .panel.dragging{ opacity:.4; }
+  .col.drag-over{ outline:2px dashed var(--border); outline-offset:6px; border-radius:var(--radius); }
+  .badge{
+    width:32px; height:32px; border-radius:10px; flex:none; display:flex; align-items:center; justify-content:center;
+  }
+  .badge svg{ width:17px; height:17px; }
+  .panel-title{ font-family:var(--head); font-weight:700; font-size:var(--fs-2); text-transform:uppercase; letter-spacing:.08em; }
+  .panel-meta{ font-size:var(--fs-1); color:var(--text-2); margin-top:1px; }
+  .panel-head .spacer{ flex:1; }
+  .link-quiet{ font-size:var(--fs-1); font-weight:600; color:var(--text-2); text-decoration:none; }
+  .link-quiet:hover{ color:var(--accent); }
+
+  .pill{ display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:var(--fs-1); font-weight:700; }
+  .pill.hot{ background:var(--danger-soft); color:var(--danger); }
+  .pill.warm{ background:var(--warn-soft); color:var(--warn); }
+  .pill.cool{ background:var(--info-soft); color:var(--info); }
+  .pill.ok{ background:var(--ok-soft); color:var(--ok); }
+
+  /* Operator */
+  .op-name{ font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:var(--fs-5); }
+  .op-role{ font-size:var(--fs-1); color:var(--text-2); }
+  .op-row{ margin-top:16px; padding-top:16px; border-top:1px solid var(--border-soft); }
+  .op-label{ font-size:var(--fs-1); font-weight:700; color:var(--text-3); text-transform:uppercase; letter-spacing:.05em; margin-bottom:5px; }
+  .op-focus{ font-family:var(--sans); font-weight:600; font-size:var(--fs-4); }
+  .streak-row{ display:flex; align-items:baseline; gap:8px; margin-top:14px; }
+  .streak-num{ font-weight:700; font-size:var(--fs-6); color:var(--accent); }
+  .streak-label{ font-size:var(--fs-1); color:var(--text-2); font-weight:600; }
+
+  /* Finance Pulse */
+  .fp-net{ font-weight:700; font-size:var(--fs-6); letter-spacing:-.01em; }
+  .fp-delta{ font-size:var(--fs-1); color:var(--ok); font-weight:700; margin-left:8px; }
+  .fp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .fp-cell{ background:var(--panel-2); border-radius:var(--radius-sm); padding:12px 13px; }
+  .fp-cell .val{ font-weight:700; font-size:var(--fs-4); }
+  .fp-cell .val.up{ color:var(--ok); }
+
+  /* Blockers */
+  .blocker{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:11px 0; border-top:1px solid var(--border-soft); }
+  .blocker:first-of-type{ border-top:none; padding-top:0; }
+  .blocker-title{ font-family:var(--sans); font-weight:600; font-size:var(--fs-3); }
+  .blocker-meta{ font-size:var(--fs-1); color:var(--text-2); margin-top:3px; }
+
+  /* Session */
+  .greeting{ font-family:Georgia,"Times New Roman",serif; font-style:italic; font-weight:500; font-size:var(--fs-5); }
+  .session-time{ margin-left:auto; font-size:var(--fs-5); font-weight:700; color:var(--violet); }
+  .capture{ margin-top:18px; display:flex; gap:8px; }
+  .capture input{
+    flex:1; background:var(--panel-2); border:1px solid var(--border); border-radius:var(--radius-sm);
+    padding:12px 14px; color:var(--text-0); font-family:var(--sans); font-size:var(--fs-3); outline:none;
+  }
+  .capture input:focus{ border-color:var(--violet); }
+  .capture input::placeholder{ color:var(--text-3); }
+  .capture button{
+    font-family:var(--sans); font-weight:600; font-size:var(--fs-2); background:var(--violet); color:#fff;
+    border:none; border-radius:var(--radius-sm); padding:0 18px; cursor:pointer;
+  }
+  .capture button:hover{ filter:brightness(1.06); }
+
+  /* Habits */
+  .habit-score{ margin-left:auto; font-weight:700; font-size:var(--fs-4); color:var(--amber); }
+  .habit-list{ display:flex; flex-direction:column; }
+  .habit{ display:flex; align-items:center; gap:11px; padding:9px 0; border-top:1px solid var(--border-soft); }
+  .habit:first-child{ border-top:none; }
+  .check{ width:20px; height:20px; border-radius:7px; border:2px solid var(--border); flex:none; }
+  .check.done{ background:var(--amber); border-color:var(--amber); position:relative; }
+  .check.done::after{ content:""; position:absolute; inset:0; margin:auto; width:5px; height:9px; border:solid #fff; border-width:0 2px 2px 0; transform:translateY(-1px) rotate(45deg); }
+  .habit-name{ font-family:var(--sans); font-weight:600; font-size:var(--fs-3); flex:1; }
+  .habit-cat{ font-size:var(--fs-1); color:var(--text-3); font-weight:600; }
+
+  /* Calendar */
+  .cal-days{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:14px; }
+  .cal-day{ text-align:center; font-size:var(--fs-1); color:var(--text-3); font-weight:600; }
+  .cal-day b{ display:block; font-size:var(--fs-4); color:var(--text-1); font-weight:700; margin-top:3px; }
+  .cal-day.today b{ color:#fff; background:var(--teal); border-radius:999px; width:24px; height:24px; line-height:24px; margin:3px auto 0; }
+  .cal-block{ display:flex; gap:12px; padding:10px 0; border-top:1px solid var(--border-soft); }
+  .cal-block:first-of-type{ border-top:none; }
+  .cal-time{ font-size:var(--fs-1); color:var(--text-3); font-weight:600; width:70px; flex:none; padding-top:1px; }
+  .cal-bar{ width:4px; border-radius:4px; flex:none; }
+  .cal-title{ font-family:var(--sans); font-weight:600; font-size:var(--fs-3); }
+  .cal-sub{ font-size:var(--fs-1); color:var(--text-2); margin-top:2px; }
+
+  /* Nutrition */
+  .nut-toggle{ display:flex; gap:4px; background:var(--panel-2); border-radius:999px; padding:3px; margin-left:auto; }
+  .nut-toggle span{ font-size:var(--fs-1); font-weight:700; padding:4px 11px; border-radius:999px; color:var(--text-2); }
+  .nut-toggle span.active{ background:var(--mint); color:#fff; }
+  .nut-kcal{ display:flex; align-items:baseline; gap:8px; margin-top:16px; }
+  .nut-kcal b{ font-weight:700; font-size:var(--fs-6); }
+  .nut-kcal small{ font-size:var(--fs-1); color:var(--text-2); }
+  .macro-row{ display:flex; gap:8px; margin-top:14px; }
+  .macro{ flex:1; background:var(--panel-2); border-radius:var(--radius-sm); padding:9px 11px; }
+  .macro .macro-val{ font-weight:600; font-size:var(--fs-2); }
+  .macro-bar{ height:5px; border-radius:99px; background:var(--border); margin-top:7px; overflow:hidden; }
+  .macro-bar i{ display:block; height:100%; background:var(--mint); border-radius:99px; }
+  .meal{ display:flex; justify-content:space-between; padding:9px 0; border-top:1px solid var(--border-soft); font-size:var(--fs-2); }
+  .meal:first-of-type{ border-top:none; }
+  .meal .t{ color:var(--text-3); width:52px; font-weight:600; font-size:var(--fs-1); }
+  .meal .n{ flex:1; color:var(--text-1); }
+  .cutoff{ margin-top:16px; padding-top:14px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; font-size:var(--fs-1); color:var(--text-2); font-weight:600; }
+  .cutoff b{ color:var(--warn); }
+
+  /* shared stat row + kanban board (used by Content, could be reused elsewhere) */
+  .stat-row{ display:flex; gap:26px; margin-bottom:20px; flex-wrap:wrap; }
+  .stat-row .stat-tile b{ font-weight:700; font-size:var(--fs-6); display:block; }
+  .board-cols{ display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+  @media (max-width:1200px){ .board-cols{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:760px){ .board-cols{ grid-template-columns:1fr 1fr; } }
+  .board-col-head{ font-size:var(--fs-1); font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--text-2); margin-bottom:10px; display:flex; justify-content:space-between; }
+  .board-card{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 13px; margin-bottom:10px; }
+  .board-card .name{ font-family:var(--sans); font-weight:600; font-size:var(--fs-3); }
+  .board-card .org{ font-size:var(--fs-1); color:var(--text-3); margin-top:1px; }
+  .board-card .note{ font-size:var(--fs-1); color:var(--text-1); margin-top:7px; }
+  .board-card .foot{ display:flex; justify-content:space-between; align-items:center; margin-top:9px; gap:6px; }
+  .board-card .tag{ font-size:var(--fs-1); color:var(--text-2); font-weight:600; }
+  .assignee{ display:inline-flex; align-items:center; gap:5px; font-size:var(--fs-1); color:var(--text-2); font-weight:600; }
+  .avatar-dot{ width:16px; height:16px; border-radius:99px; display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:800; color:#fff; flex:none; }
+  .avatar-dot.unassigned{ background:var(--panel-2); border:1.5px dashed var(--border); color:var(--text-3); }
+
+  /* Content Creation — team strip */
+  .team-strip{ display:flex; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+  .team-chip{ display:flex; align-items:center; gap:9px; background:var(--panel); border:1px solid var(--border); border-radius:999px; padding:6px 14px 6px 6px; }
+  .team-chip .avatar-dot{ width:26px; height:26px; font-size:11px; }
+  .team-chip .role{ font-size:var(--fs-1); color:var(--text-2); font-weight:600; }
+  .team-chip .who{ font-family:var(--sans); font-weight:700; font-size:var(--fs-2); margin-top:-1px; }
+  .team-chip.gap{ border-style:dashed; }
+
+  /* Businesses tab — one card per business */
+  .biz-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  @media (max-width:1320px){ .biz-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:760px){ .biz-grid{ grid-template-columns:1fr; } }
+  .biz-card-head{ display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+  .biz-card-head .panel-title{ font-size:var(--fs-3); }
+  .biz-card-head .panel-meta{ margin-top:2px; }
+  .biz-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px; }
+  .biz-stat{ background:var(--panel-2); border-radius:var(--radius-sm); padding:11px 12px; }
+  .biz-stat b{ display:block; font-weight:700; font-size:var(--fs-4); margin-top:4px; }
+  .biz-focus{ padding-top:14px; border-top:1px solid var(--border-soft); }
+  .biz-focus .op-label{ margin-bottom:5px; }
+  .biz-focus p{ margin:0; font-size:var(--fs-2); color:var(--text-1); }
+
+  /* Finance page */
+  .fin-top{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px; }
+  @media (max-width:1080px){ .fin-top{ grid-template-columns:1fr 1fr; } }
+  .fin-card b.big{ font-weight:700; font-size:var(--fs-6); display:block; margin-top:8px; }
+  .fin-card .sub{ font-size:var(--fs-1); color:var(--text-2); margin-top:4px; font-weight:600; }
+  .fin-sections{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:20px; }
+  @media (max-width:1080px){ .fin-sections{ grid-template-columns:1fr; } }
+  .fin-bar{ height:7px; border-radius:99px; background:var(--panel-2); overflow:hidden; margin:12px 0 14px; }
+  .fin-bar i{ display:block; height:100%; }
+  .fin-line{ display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid var(--border-soft); font-size:var(--fs-2); }
+  .fin-line:first-of-type{ border-top:none; }
+  .fin-line span:first-child{ color:var(--text-2); }
+  table.hist{ width:100%; border-collapse:collapse; font-size:var(--fs-2); }
+  table.hist th{ text-align:right; font-size:var(--fs-1); letter-spacing:.05em; text-transform:uppercase; color:var(--text-3); font-weight:700; padding:0 10px 9px; }
+  table.hist th:first-child, table.hist td:first-child{ text-align:left; }
+  table.hist td{ text-align:right; padding:9px 10px; border-top:1px solid var(--border-soft); color:var(--text-1); }
+  table.hist td.pos{ color:var(--ok); font-weight:600; }
+  .table-wrap{ overflow-x:auto; }
+
+  /* Review */
+  .review-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:1080px){ .review-grid{ grid-template-columns:1fr; } }
+  .review-card p{ margin:9px 0 0; color:var(--text-1); font-size:var(--fs-3); }
+  .seal-btn{ font-family:var(--sans); font-weight:600; font-size:var(--fs-2); background:var(--accent); color:#fff; border:none; border-radius:999px; padding:9px 18px; cursor:pointer; }
+  .seal-btn:hover{ filter:brightness(1.06); }
+
+  .view{ display:none; }
+  .view.active{ display:block; animation:fade .2s ease; }
+  @keyframes fade{ from{ opacity:0; transform:translateY(4px);} to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ .view.active{ animation:none; } }
+
+  .footer-note{ text-align:center; font-size:var(--fs-1); color:var(--text-3); margin-top:36px; }
+</style>
+
+  <div class="sidebar" id="sidebar">
+    <div class="logo" title="Garedine OS">G</div>
+    <nav class="navlist">
+      <button class="navitem active" data-tab="home" title="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        <span class="navlabel">Home</span>
+      </button>
+      <button class="navitem" data-tab="business" title="Businesses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <span class="navlabel">Businesses</span>
+      </button>
+      <button class="navitem" data-tab="content" title="Content">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z"/></svg>
+        <span class="navlabel">Content</span>
+      </button>
+      <button class="navitem" data-tab="finance" title="Finance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10M9 20V4M15 20v-7M21 20V8"/></svg>
+        <span class="navlabel">Finance</span>
+      </button>
+      <button class="navitem" data-tab="review" title="Review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 12.5l2 2 4-4.4"/></svg>
+        <span class="navlabel">Review</span>
+      </button>
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="gearwrap">
+      <button class="gearbtn" id="appearanceToggle" aria-label="Open appearance settings" title="Appearance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="var(--panel)"/>
+          <line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/>
+          <line x1="4" y1="18" x2="20" y2="18"/><circle cx="7" cy="18" r="2" fill="var(--panel)"/>
+        </svg>
+      </button>
+      <div class="appearance-panel" id="appearancePanel">
+        <div class="ap-label">Base</div>
+        <div class="ap-row">
+          <button class="basebtn base-white on" data-base="white" aria-label="White base" title="White"></button>
+          <button class="basebtn base-stone" data-base="stone" aria-label="Stone base" title="Stone"></button>
+          <button class="basebtn base-black" data-base="black" aria-label="Black base" title="Black"></button>
+          <button class="basebtn base-plum" data-base="plum" aria-label="Plum base" title="Plum"></button>
+        </div>
+        <div class="ap-label">Accent</div>
+        <div class="accent-row">
+          <button class="swatch sw-meadow on" data-palette="meadow" aria-label="Meadow palette" title="Meadow"></button>
+          <button class="swatch sw-rose" data-palette="rose" aria-label="Rosé palette" title="Rosé"></button>
+          <button class="swatch sw-pastel" data-palette="pastel" aria-label="Pastel palette" title="Pastel"></button>
+          <button class="swatch sw-jewel" data-palette="jewel" aria-label="Jewel palette" title="Jewel"></button>
+        </div>
+        <div class="ap-names"><span>Meadow</span><span>Rosé</span><span>Pastel</span><span>Jewel</span></div>
+        <div class="ap-label">Profile icon</div>
+        <div class="founder-row">
+          <button class="fdot fdot-default on" data-founder="" aria-label="Match accent" title="Match accent"></button>
+          <button class="fdot" style="background:#E2725B;" data-founder="#E2725B" aria-label="Coral" title="Coral"></button>
+          <button class="fdot" style="background:#D9A62A;" data-founder="#D9A62A" aria-label="Amber" title="Amber"></button>
+          <button class="fdot" style="background:#2E9B5D;" data-founder="#2E9B5D" aria-label="Emerald" title="Emerald"></button>
+          <button class="fdot" style="background:#3D7FCB;" data-founder="#3D7FCB" aria-label="Sapphire" title="Sapphire"></button>
+          <button class="fdot" style="background:#8266D4;" data-founder="#8266D4" aria-label="Violet" title="Violet"></button>
+          <button class="fdot" style="background:#C15A93;" data-founder="#C15A93" aria-label="Berry" title="Berry"></button>
+        </div>
+        <div class="ap-label">Home cards</div>
+        <div class="card-toggle-list">
+          <label class="card-toggle"><input type="checkbox" checked data-card="card-operator"><span>Operator</span></label>
+          <label class="card-toggle"><input type="checkbox" checked data-card="card-networth"><span>Net Worth</span></label>
+          <label class="card-toggle"><input type="checkbox" checked data-card="card-blockers"><span>Key Blockers</span></label>
+          <label class="card-toggle"><input type="checkbox" checked data-card="card-session"><span>Session</span></label>
+          <label class="card-toggle"><input type="checkbox" checked data-card="card-habits"><span>Habits</span></label>
+          <label class="card-toggle"><input type="checkbox" checked data-card="card-calendar"><span>Calendar</span></label>
+          <label class="card-toggle"><input type="checkbox" checked data-card="card-nutrition"><span>Nutrition</span></label>
+        </div>
+      </div>
+    </div>
+    <button class="expandbtn" id="expandToggle" aria-label="Expand sidebar" title="Expand sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="main">
+    <!-- ============ HOME ============ -->
+    <div class="view active" id="view-home">
+      <div class="grid3">
+
+        <!-- LEFT -->
+        <div class="col">
+          <div class="panel" id="card-operator" draggable="true">
+            <div class="panel-head">
+              <div class="badge" id="founderBadge" style="background:color-mix(in srgb, var(--founder-accent, var(--accent)) 16%, var(--panel)); color:var(--founder-accent, var(--accent));">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c1-4 3.6-6 6.5-6s5.5 2 6.5 6"/></svg>
+              </div>
+              <div>
+                <div class="op-name">Garedine</div>
+                <div class="op-role">Founder · Singapore</div>
+              </div>
+              <button class="hidebtn" draggable="false" data-hide="card-operator" aria-label="Hide this card" title="Hide this card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="op-row">
+              <div class="op-label">Focus today</div>
+              <div class="op-focus">Ship the client onboarding flow</div>
+            </div>
+            <div class="streak-row">
+              <span class="streak-num num">9</span>
+              <span class="streak-label">day streak</span>
+            </div>
+          </div>
+
+          <div class="panel" id="card-networth" draggable="true">
+            <div class="panel-head">
+              <div class="badge" style="background:color-mix(in srgb, var(--sky) 16%, var(--panel)); color:var(--sky);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/></svg>
+              </div>
+              <div>
+                <div class="panel-title">Net Worth</div>
+                <div class="panel-meta">Live</div>
+              </div>
+              <button class="hidebtn" draggable="false" data-hide="card-networth" aria-label="Hide this card" title="Hide this card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div>
+              <span class="fp-net num">$128,400</span>
+              <span class="fp-delta num">+2.1% · 30D</span>
+            </div>
+            <div class="fp-grid">
+              <div class="fp-cell">
+                <div class="op-label">Daily</div>
+                <div class="val up num">+$340</div>
+              </div>
+              <div class="fp-cell">
+                <div class="op-label">Monthly</div>
+                <div class="val up num">+$4,120</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="card-blockers" draggable="true">
+            <div class="panel-head">
+              <div class="badge" style="background:color-mix(in srgb, var(--coral) 16%, var(--panel)); color:var(--coral);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8.5 15H3.5z"/><path d="M12 10v3.2M12 16.4h.01"/></svg>
+              </div>
+              <div>
+                <div class="panel-title">Key Blockers</div>
+                <div class="panel-meta">4 active</div>
+              </div>
+              <a class="link-quiet" style="margin-left:auto;" href="#">View all</a>
+              <button class="hidebtn" draggable="false" data-hide="card-blockers" aria-label="Hide this card" title="Hide this card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="blocker">
+              <div>
+                <div class="blocker-title">Client automation proposal — Northbeam Co</div>
+                <div class="blocker-meta">Owner You · stuck 6d</div>
+              </div>
+              <span class="pill hot">Hot</span>
+            </div>
+            <div class="blocker">
+              <div>
+                <div class="blocker-title">The Living Mode ad creative revamp</div>
+                <div class="blocker-meta">Owner You · stuck 4d</div>
+              </div>
+              <span class="pill hot">Hot</span>
+            </div>
+            <div class="blocker">
+              <div>
+                <div class="blocker-title">Hermes model picker cleanup</div>
+                <div class="blocker-meta">Owner You · stuck 2d</div>
+              </div>
+              <span class="pill warm">Warm</span>
+            </div>
+            <div class="blocker">
+              <div>
+                <div class="blocker-title">Miles Planner cap-check review</div>
+                <div class="blocker-meta">Owner You · stuck 1d</div>
+              </div>
+              <span class="pill warm">Warm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER -->
+        <div class="col">
+          <div class="panel" id="card-session" draggable="true">
+            <div class="panel-head">
+              <div class="badge" style="background:color-mix(in srgb, var(--violet) 16%, var(--panel)); color:var(--violet);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M18.5 15l.8 1.9L21 17.7l-1.7.8-.8 1.9-.8-1.9-1.7-.8 1.7-.8z"/></svg>
+              </div>
+              <div>
+                <div class="greeting">Good afternoon, Garedine.</div>
+                <div class="panel-meta">Singapore · UTC+8</div>
+              </div>
+              <span class="session-time num">15:38</span>
+              <button class="hidebtn" draggable="false" data-hide="card-session" aria-label="Hide this card" title="Hide this card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="capture">
+              <input type="text" placeholder="What needs to be done?" />
+              <button>Add</button>
+            </div>
+          </div>
+
+          <div class="panel" id="card-habits" draggable="true">
+            <div class="panel-head">
+              <div class="badge" style="background:color-mix(in srgb, var(--amber) 16%, var(--panel)); color:var(--amber);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4.5"/><circle cx="12" cy="12" r="8.5"/></svg>
+              </div>
+              <div>
+                <div class="panel-title">Habits</div>
+                <div class="panel-meta">Resets midnight</div>
+              </div>
+              <div class="habit-score num">2/6</div>
+              <button class="hidebtn" draggable="false" data-hide="card-habits" aria-label="Hide this card" title="Hide this card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="habit-list">
+              <div class="habit"><div class="check done"></div><div class="habit-name">Deep work block</div><div class="habit-cat">Business</div></div>
+              <div class="habit"><div class="check done"></div><div class="habit-name">Post content</div><div class="habit-cat">Content</div></div>
+              <div class="habit"><div class="check"></div><div class="habit-name">Move — walk or stretch</div><div class="habit-cat">Health</div></div>
+              <div class="habit"><div class="check"></div><div class="habit-name">Inbox to zero</div><div class="habit-cat">Admin</div></div>
+              <div class="habit"><div class="check"></div><div class="habit-name">No screens after 11pm</div><div class="habit-cat">Sleep</div></div>
+              <div class="habit"><div class="check"></div><div class="habit-name">2L water</div><div class="habit-cat">Health</div></div>
+            </div>
+          </div>
+
+          <div class="panel" id="card-calendar" draggable="true">
+            <div class="panel-head">
+              <div class="badge" style="background:color-mix(in srgb, var(--teal) 16%, var(--panel)); color:var(--teal);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.4"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+              </div>
+              <div>
+                <div class="panel-title">Calendar</div>
+                <div class="panel-meta">Week of Aug 24</div>
+              </div>
+              <button class="hidebtn" draggable="false" data-hide="card-calendar" aria-label="Hide this card" title="Hide this card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="cal-days">
+              <div class="cal-day today">MON<b class="num">24</b></div>
+              <div class="cal-day">TUE<b class="num">25</b></div>
+              <div class="cal-day">WED<b class="num">26</b></div>
+              <div class="cal-day">THU<b class="num">27</b></div>
+              <div class="cal-day">FRI<b class="num">28</b></div>
+              <div class="cal-day">SAT<b class="num">29</b></div>
+              <div class="cal-day">SUN<b class="num">30</b></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-time num">09:00–11:00</div>
+              <div class="cal-bar" style="background:var(--accent);"></div>
+              <div><div class="cal-title">Onboarding flow — build</div><div class="cal-sub">Lock the automation steps · Deep work</div></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-time num">13:00–13:30</div>
+              <div class="cal-bar" style="background:var(--sky);"></div>
+              <div><div class="cal-title">Client sync — Northbeam Co</div><div class="cal-sub">Scope + timeline check-in · Call</div></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-time num">16:00–16:45</div>
+              <div class="cal-bar" style="background:var(--amber);"></div>
+              <div><div class="cal-title">Content batch — The Living Mode</div><div class="cal-sub">3 posts, Shopee ad refresh · Content</div></div>
+            </div>
+            <div class="cal-block">
+              <div class="cal-time num">18:30–19:15</div>
+              <div class="cal-bar" style="background:var(--mint);"></div>
+              <div><div class="cal-title">Walk + stretch</div><div class="cal-sub">Body · Health</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col">
+          <div class="panel" id="card-nutrition" draggable="true">
+            <div class="panel-head">
+              <div class="badge" style="background:color-mix(in srgb, var(--mint) 16%, var(--panel)); color:var(--mint);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-1.5-7-5-7-9.5A7 7 0 0 1 12 4a7 7 0 0 1 7 7.5c0 4.5-3 8-7 9.5Z"/><path d="M12 21v-9"/></svg>
+              </div>
+              <div>
+                <div class="panel-title">Nutrition</div>
+              </div>
+              <div class="nut-toggle"><span class="active">Today</span><span>History</span></div>
+              <button class="hidebtn" draggable="false" data-hide="card-nutrition" aria-label="Hide this card" title="Hide this card">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="nut-kcal"><b class="num">1,240</b><small>of 1,800 kcal · −560 deficit</small></div>
+            <div class="macro-row">
+              <div class="macro"><div class="op-label">Protein</div><div class="macro-val num">64/120g</div><div class="macro-bar"><i style="width:53%;"></i></div></div>
+              <div class="macro"><div class="op-label">Carbs</div><div class="macro-val num">110/220g</div><div class="macro-bar"><i style="width:50%;"></i></div></div>
+              <div class="macro"><div class="op-label">Fat</div><div class="macro-val num">38/60g</div><div class="macro-bar"><i style="width:63%;"></i></div></div>
+            </div>
+            <div style="margin-top:16px;">
+              <div class="meal"><span class="t num">08:10</span><span class="n">Overnight oats + berries</span><span class="num">420k</span></div>
+              <div class="meal"><span class="t num">12:45</span><span class="n">Chicken rice, no skin</span><span class="num">560k</span></div>
+              <div class="meal"><span class="t num">15:20</span><span class="n">Greek yogurt</span><span class="num">260k</span></div>
+            </div>
+            <div class="cutoff"><span>Cutoff · 8:00 PM</span><b class="num">In 4h 22m</b></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ============ BUSINESSES ============ -->
+    <div class="view" id="view-business">
+      <div class="section-head">
+        <div class="badge" style="background:color-mix(in srgb, var(--sky) 16%, var(--panel)); color:var(--sky);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </div>
+        <div class="panel-title">Businesses</div>
+      </div>
+      <div class="biz-grid">
+        <div class="panel">
+          <div class="biz-card-head">
+            <div class="badge" style="background:color-mix(in srgb, var(--coral) 16%, var(--panel)); color:var(--coral);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1 8H7L6 3Z"/><path d="M7 11l-2 10h14l-2-10"/></svg>
+            </div>
+            <div>
+              <div class="panel-title">The Living Mode</div>
+              <div class="panel-meta">Shopee · own brand</div>
+            </div>
+          </div>
+          <div class="biz-stats">
+            <div class="biz-stat"><div class="op-label">Revenue / mo</div><b class="num">$3,240</b></div>
+            <div class="biz-stat"><div class="op-label">Open tasks</div><b class="num">4</b></div>
+            <div class="biz-stat"><div class="op-label">Orders / mo</div><b class="num">186</b></div>
+          </div>
+          <div class="biz-focus">
+            <div class="op-label">Current focus</div>
+            <p>Ad creative revamp — Sept restock, brief due Wednesday. Ad spend has been flat since the August cliff.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="biz-card-head">
+            <div class="badge" style="background:color-mix(in srgb, var(--sky) 16%, var(--panel)); color:var(--sky);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 8-9"/><path d="M16 6h5v5"/></svg>
+            </div>
+            <div>
+              <div class="panel-title">Web Automation</div>
+              <div class="panel-meta">Client work</div>
+            </div>
+          </div>
+          <div class="biz-stats">
+            <div class="biz-stat"><div class="op-label">Revenue / mo</div><b class="num">$6,240</b></div>
+            <div class="biz-stat"><div class="op-label">Open tasks</div><b class="num">6</b></div>
+            <div class="biz-stat"><div class="op-label">Active clients</div><b class="num">3</b></div>
+          </div>
+          <div class="biz-focus">
+            <div class="op-label">Current focus</div>
+            <p>Northbeam Co proposal review, overdue 1 day — automation build scope + timeline. Onboarding flow still needs finishing for future clients.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="biz-card-head">
+            <div class="badge" style="background:color-mix(in srgb, var(--violet) 16%, var(--panel)); color:var(--violet);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z"/></svg>
+            </div>
+            <div>
+              <div class="panel-title">Content Creation</div>
+              <div class="panel-meta">Personal brand</div>
+            </div>
+          </div>
+          <div class="biz-stats">
+            <div class="biz-stat"><div class="op-label">In production</div><b class="num">7</b></div>
+            <div class="biz-stat"><div class="op-label">Published / mo</div><b class="num">11</b></div>
+            <div class="biz-stat"><div class="op-label">Avg turnaround</div><b class="num">4d</b></div>
+          </div>
+          <div class="biz-focus">
+            <div class="op-label">Current focus</div>
+            <p>Editor and Video editor roles still unassigned — 2 pieces stuck in Editing. See the Content tab for the full pipeline.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CONTENT CREATION ============ -->
+    <div class="view" id="view-content">
+      <div class="section-head">
+        <div class="badge" style="background:color-mix(in srgb, var(--violet) 16%, var(--panel)); color:var(--violet);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.2"/><path d="M10 9.2v5.6l5-2.8-5-2.8Z"/></svg>
+        </div>
+        <div class="panel-title">Content Creation</div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-tile"><span class="op-label">In production</span><b class="num">7</b></div>
+        <div class="stat-tile"><span class="op-label">Scheduled this week</span><b class="num">3</b></div>
+        <div class="stat-tile"><span class="op-label">Published this month</span><b class="num">11</b></div>
+        <div class="stat-tile"><span class="op-label">Avg turnaround</span><b class="num">4d</b></div>
+      </div>
+
+      <div class="team-strip">
+        <div class="team-chip"><div class="avatar-dot" style="background:var(--accent);">G</div><div><div class="who">Garedine</div><div class="role">Planner</div></div></div>
+        <div class="team-chip"><div class="avatar-dot" style="background:var(--accent);">G</div><div><div class="who">Garedine</div><div class="role">Scriptwriter</div></div></div>
+        <div class="team-chip gap"><div class="avatar-dot unassigned">?</div><div><div class="who">Unassigned</div><div class="role">Editor</div></div></div>
+        <div class="team-chip gap"><div class="avatar-dot unassigned">?</div><div><div class="who">Unassigned</div><div class="role">Video editor</div></div></div>
+        <div class="team-chip"><div class="avatar-dot" style="background:var(--accent);">G</div><div><div class="who">Garedine</div><div class="role">Scheduler</div></div></div>
+      </div>
+
+      <div class="board-cols">
+        <div>
+          <div class="board-col-head">Planning <span>2</span></div>
+          <div class="board-card">
+            <div class="name">Q3 case studies — automation ROI</div>
+            <div class="org">Web Automation · Blog</div>
+            <div class="foot"><span class="assignee"><span class="avatar-dot" style="background:var(--accent);">G</span>Planner</span><span class="pill cool">Idea</span></div>
+          </div>
+          <div class="board-card">
+            <div class="name">The Living Mode restock teaser</div>
+            <div class="org">The Living Mode · Instagram</div>
+            <div class="foot"><span class="assignee"><span class="avatar-dot" style="background:var(--accent);">G</span>Planner</span><span class="pill cool">Idea</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="board-col-head">Scripting <span>1</span></div>
+          <div class="board-card">
+            <div class="name">Ad script — Sept restock refresh</div>
+            <div class="org">The Living Mode · Shopee ads</div>
+            <div class="foot"><span class="assignee"><span class="avatar-dot" style="background:var(--accent);">G</span>Scriptwriter</span><span class="pill warm">Draft</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="board-col-head">Editing <span>2</span></div>
+          <div class="board-card">
+            <div class="name">Client onboarding demo video</div>
+            <div class="org">Web Automation · YouTube</div>
+            <div class="foot"><span class="assignee"><span class="avatar-dot unassigned">?</span>Unassigned</span><span class="pill hot">Blocked</span></div>
+          </div>
+          <div class="board-card">
+            <div class="name">"How I automate client onboarding" reel</div>
+            <div class="org">Personal brand · Instagram</div>
+            <div class="foot"><span class="assignee"><span class="avatar-dot unassigned">?</span>Unassigned</span><span class="pill warm">In progress</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="board-col-head">Scheduled <span>1</span></div>
+          <div class="board-card">
+            <div class="name">LinkedIn post — automation ROI story</div>
+            <div class="org">Personal brand · LinkedIn</div>
+            <div class="foot"><span class="assignee"><span class="avatar-dot" style="background:var(--accent);">G</span>Aug 26</span><span class="pill ok">Ready</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="board-col-head">Published <span>1</span></div>
+          <div class="board-card">
+            <div class="name">Instagram Reel — The Living Mode restock</div>
+            <div class="org">The Living Mode · Instagram</div>
+            <div class="foot"><span class="assignee"><span class="avatar-dot" style="background:var(--accent);">G</span>Aug 20</span><span class="pill ok">Live</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FINANCE ============ -->
+    <div class="view" id="view-finance">
+      <div class="section-head">
+        <div class="badge" style="background:color-mix(in srgb, var(--sky) 16%, var(--panel)); color:var(--sky);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V10M9 20V4M15 20v-7M21 20V8"/></svg>
+        </div>
+        <div class="panel-title">Finance</div>
+      </div>
+      <div class="fin-top">
+        <div class="panel fin-card"><div class="op-label">Net worth · live</div><b class="big num">$128,400</b><div class="sub num">+2.1% 30D · +18.4% 1YR</div></div>
+        <div class="panel fin-card"><div class="op-label">Runway</div><b class="big num">14 mo</b><div class="sub">at current burn · improving</div></div>
+        <div class="panel fin-card"><div class="op-label">Income / mo</div><b class="big num">$6,240</b><div class="sub num">+9% vs L3M avg</div></div>
+        <div class="panel fin-card"><div class="op-label">Save rate</div><b class="big num">34%</b><div class="sub">stable · ±3% L3M</div></div>
+      </div>
+      <div class="fin-sections">
+        <div class="panel">
+          <div class="op-label">Liquid cash · 41% of net</div>
+          <div class="fin-bar"><i style="width:41%; background:var(--mint);"></i></div>
+          <div class="fin-line"><span>Checking</span><span class="num">$18,200</span></div>
+          <div class="fin-line"><span>Savings</span><span class="num">$22,600</span></div>
+          <div class="fin-line"><span>Stables</span><span class="num">$11,900</span></div>
+        </div>
+        <div class="panel">
+          <div class="op-label">Invested · 51% of net</div>
+          <div class="fin-bar"><i style="width:51%; background:var(--sky);"></i></div>
+          <div class="fin-line"><span>Index funds</span><span class="num">$41,300</span></div>
+          <div class="fin-line"><span>Equities</span><span class="num">$16,800</span></div>
+          <div class="fin-line"><span>Crypto</span><span class="num">$7,200</span></div>
+        </div>
+        <div class="panel">
+          <div class="op-label">Liabilities · 8% of net</div>
+          <div class="fin-bar"><i style="width:8%; background:var(--coral);"></i></div>
+          <div class="fin-line"><span>Card float</span><span class="num">$3,100</span></div>
+          <div class="fin-line"><span>Tax accrual</span><span class="num">$6,900</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title" style="margin-bottom:14px;">Snapshot history · monthly</div>
+        <div class="table-wrap">
+          <table class="hist">
+            <tr><th>Period</th><th>Net worth</th><th>Liquid</th><th>Invested</th><th>Liabilities</th><th>Δ vs prior</th></tr>
+            <tr><td>Aug 2026</td><td class="num">$128,400</td><td class="num">$52,700</td><td class="num">$65,300</td><td class="num">$10,000</td><td class="pos num">+$4,120</td></tr>
+            <tr><td>Jul 2026</td><td class="num">$124,280</td><td class="num">$50,100</td><td class="num">$63,180</td><td class="num">$10,900</td><td class="pos num">+$3,640</td></tr>
+            <tr><td>Jun 2026</td><td class="num">$120,640</td><td class="num">$48,900</td><td class="num">$60,740</td><td class="num">$11,400</td><td class="pos num">+$2,980</td></tr>
+            <tr><td>May 2026</td><td class="num">$117,660</td><td class="num">$46,300</td><td class="num">$58,760</td><td class="num">$12,100</td><td class="pos num">+$3,510</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ REVIEW ============ -->
+    <div class="view" id="view-review">
+      <div class="panel" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+        <div class="section-head" style="margin-bottom:0;">
+          <div class="badge" style="background:color-mix(in srgb, var(--violet) 16%, var(--panel)); color:var(--violet);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 12.5l2 2 4-4.4"/></svg>
+          </div>
+          <div>
+            <div class="op-label" style="margin-bottom:2px;">Weekly review · W34</div>
+            <div class="panel-title">Mon Aug 17 → Sun Aug 23</div>
+          </div>
+        </div>
+        <button class="seal-btn">Seal week</button>
+      </div>
+      <div class="review-grid">
+        <div class="panel review-card"><div class="op-label">Wins this week</div><p>Shipped the Miles Planner cap-check fix, closed the Northbeam Co scope call, batched 3 pieces of content.</p></div>
+        <div class="panel review-card"><div class="op-label">What slipped</div><p>The Living Mode ad creative still not briefed. Inbox zero missed 4 of 7 days.</p></div>
+        <div class="panel review-card"><div class="op-label">Open loops</div><p>Hermes cheat sheet still pending. Onboarding flow automation half-built.</p></div>
+        <div class="panel review-card"><div class="op-label">People to follow up with</div><p>Alicia Tan, Northbeam Co (proposal), The Living Mode ad vendor.</p></div>
+        <div class="panel review-card"><div class="op-label">Content shipped</div><p>2 posts live, 1 in draft. No video this week.</p></div>
+        <div class="panel review-card"><div class="op-label">Next week — top 3</div><p>1) Close Northbeam Co proposal 2) Brief The Living Mode ad creative 3) Finish onboarding automation</p></div>
+      </div>
+    </div>
+
+    <div class="footer-note">Garedine OS — Stage 1 mockup v4 · sample data only · not yet connected to anything</div>
+  </div>
+
+<script>
+  var root = document.documentElement;
+
+  // start on the base that matches system preference, so the panel reflects reality
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.setAttribute('data-base', systemDark ? 'black' : 'white');
+  root.setAttribute('data-theme', systemDark ? 'dark' : 'light');
+  document.querySelectorAll('.basebtn').forEach(function(b){
+    b.classList.toggle('on', b.dataset.base === (systemDark ? 'black' : 'white'));
+  });
+
+  // appearance panel open/close
+  var gearBtn = document.getElementById('appearanceToggle');
+  var panel = document.getElementById('appearancePanel');
+  gearBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    panel.classList.toggle('open');
+    gearBtn.classList.toggle('open');
+  });
+  document.addEventListener('click', function(e){
+    if(!panel.contains(e.target) && e.target !== gearBtn){
+      panel.classList.remove('open');
+      gearBtn.classList.remove('open');
+    }
+  });
+
+  // base tone — sets background/text AND the light/dark mode together
+  var darkBases = { black:true, plum:true };
+  document.querySelectorAll('.basebtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      root.setAttribute('data-base', b.dataset.base);
+      root.setAttribute('data-theme', darkBases[b.dataset.base] ? 'dark' : 'light');
+      document.querySelectorAll('.basebtn').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  // accent palette
+  document.querySelectorAll('.swatch').forEach(function(sw){
+    sw.addEventListener('click', function(){
+      root.setAttribute('data-palette', sw.dataset.palette);
+      document.querySelectorAll('.swatch').forEach(function(s){ s.classList.remove('on'); });
+      sw.classList.add('on');
+    });
+  });
+
+  // profile icon colour — overrides just the Operator badge, independent of the palette
+  document.querySelectorAll('.fdot').forEach(function(dot){
+    dot.addEventListener('click', function(){
+      if(dot.dataset.founder){
+        root.style.setProperty('--founder-accent', dot.dataset.founder);
+      } else {
+        root.style.removeProperty('--founder-accent');
+      }
+      document.querySelectorAll('.fdot').forEach(function(d){ d.classList.remove('on'); });
+      dot.classList.add('on');
+    });
+  });
+
+  // tabs
+  function activateTab(name){
+    document.querySelectorAll('.navitem').forEach(function(t){ t.classList.toggle('active', t.dataset.tab === name); });
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.getElementById('view-' + name).classList.add('active');
+  }
+  document.querySelectorAll('.navitem').forEach(function(el){
+    el.addEventListener('click', function(){ activateTab(el.dataset.tab); });
+  });
+
+  // sidebar expand/collapse
+  var sidebar = document.getElementById('sidebar');
+  document.getElementById('expandToggle').addEventListener('click', function(){
+    sidebar.classList.toggle('expanded');
+  });
+
+  // drag-to-reorder Home cards, across columns
+  var draggedCard = null;
+  document.querySelectorAll('#view-home .panel[draggable="true"]').forEach(function(card){
+    card.addEventListener('dragstart', function(){
+      draggedCard = card;
+      card.classList.add('dragging');
+    });
+    card.addEventListener('dragend', function(){
+      card.classList.remove('dragging');
+      draggedCard = null;
+      document.querySelectorAll('#view-home .col').forEach(function(c){ c.classList.remove('drag-over'); });
+    });
+  });
+  function cardAfterElement(container, y){
+    var els = Array.prototype.slice.call(container.querySelectorAll('.panel[draggable="true"]:not(.dragging)'));
+    var closest = { offset: -Infinity, element: null };
+    els.forEach(function(child){
+      var box = child.getBoundingClientRect();
+      var offset = y - box.top - box.height / 2;
+      if(offset < 0 && offset > closest.offset){ closest = { offset: offset, element: child }; }
+    });
+    return closest.element;
+  }
+  document.querySelectorAll('#view-home .col').forEach(function(col){
+    col.addEventListener('dragover', function(e){
+      e.preventDefault();
+      if(!draggedCard) return;
+      col.classList.add('drag-over');
+      var after = cardAfterElement(col, e.clientY);
+      if(after == null){ col.appendChild(draggedCard); } else { col.insertBefore(draggedCard, after); }
+    });
+    col.addEventListener('dragleave', function(){ col.classList.remove('drag-over'); });
+    col.addEventListener('drop', function(e){ e.preventDefault(); col.classList.remove('drag-over'); });
+  });
+
+  // show/hide Home cards — from the settings checklist
+  document.querySelectorAll('.card-toggle input').forEach(function(box){
+    box.addEventListener('change', function(){
+      var card = document.getElementById(box.dataset.card);
+      if(card) card.style.display = box.checked ? '' : 'none';
+    });
+  });
+
+  // show/hide Home cards — from the eye icon on each card itself
+  document.querySelectorAll('.hidebtn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var card = document.getElementById(btn.dataset.hide);
+      if(card) card.style.display = 'none';
+      var checkbox = document.querySelector('.card-toggle input[data-card="' + btn.dataset.hide + '"]');
+      if(checkbox) checkbox.checked = false;
+    });
+  });
+</script>
